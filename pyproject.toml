@@ -18,5 +18,12 @@ dependencies = [
 [project.scripts]
 pocket-games = "pocket_games.main:main"
 
+[tool.uv.extra-build-dependencies]
+# Classic pygame (never resolved by this project, which uses pygame-ce) fails
+# to build from source on modern setuptools because `setuptools._distutils.
+# msvccompiler` was removed in setuptools 74. If an environment ever resolves
+# classic pygame (e.g. stale metadata), pin a setuptools that still has it.
+pygame = ["setuptools<74"]
+
 [tool.setuptools.packages.find]
 include = ["pocket_games*"]

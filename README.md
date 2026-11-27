@@ -390,9 +390,9 @@ The handheld features a unified dual-input scheme:
 
 ### 22. Pixel Platformer
 
-* **Goal:** Reach the flag at the end of each of the 20 levels, surviving enemies and hazards on the way.
+* **Goal:** Reach the flag at the end of each of the 20 scrolling levels before the level timer runs out. Every level gives you one second less time than the previous one.
 
-* **Gameplay:** Mario inspired platformer with 20 levels across grassland, caves, castles and sky stages. Stomp enemies, collect power-ups such as mushrooms, fire flowers and stars, and grab coins for points.
+* **Gameplay:** Mario inspired scrolling platformer: the camera follows you through wide levels across grassland, caves, castles and sky stages, with parallax backgrounds and particle effects. Stomp six kinds of enemies — walkers, jumpers, flyers, chargers, spitters and spiky creatures (stomp-immune, only gunfire or a star helps) — and collect coins, clocks (+5 seconds) and power-ups such as mushrooms, fire flowers and stars. Watch the clock: running out of time costs a life.
 
 * **Controls:**
 

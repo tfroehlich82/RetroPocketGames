@@ -1,6 +1,6 @@
 # Developer Documentation
 
-39 module(s) documented.
+41 module(s) documented.
 
 - [__init__.py](__init__.md)
 - [core/__init__.py](core.__init__.md)
@@ -11,9 +11,8 @@
 - [core/logger.py](core.logger.md)
 - [core/physics.py](core.physics.md)
 - [core/settings.py](core.settings.md)
+- [core/tuning.py](core.tuning.md)
 - [docs/generate_docs.py](docs.generate_docs.md)
-- [docs/run.py](docs.run.md)
-- [docs/sample_source.py](docs.sample_source.md)
 - [games/__init__.py](games.__init__.md)
 - [games/aether_defender.py](games.aether_defender.md)
 - [games/base.py](games.base.md)
@@ -23,6 +22,8 @@
 - [games/chrono_shift.py](games.chrono_shift.md)
 - [games/circuit_breaker.py](games.circuit_breaker.md)
 - [games/crypto_decrypt.py](games.crypto_decrypt.md)
+- [games/cyber_flipper.py](games.cyber_flipper.md)
+- [games/cyber_grid_chomp.py](games.cyber_grid_chomp.md)
 - [games/cyber_snake.py](games.cyber_snake.md)
 - [games/glitch_runner.py](games.glitch_runner.md)
 - [games/gravity_sling.py](games.gravity_sling.md)
@@ -31,6 +32,7 @@
 - [games/neon_dash.py](games.neon_dash.md)
 - [games/orbital_defense.py](games.orbital_defense.md)
 - [games/pixel_drop.py](games.pixel_drop.md)
+- [games/pixel_platformer.py](games.pixel_platformer.md)
 - [games/pulse_racer.py](games.pulse_racer.md)
 - [games/quantum_maze.py](games.quantum_maze.md)
 - [games/retro_pong.py](games.retro_pong.md)

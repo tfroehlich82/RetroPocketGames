@@ -106,6 +106,8 @@ class AudioManager:
                     self._cache[sound_type] = self._create_tone(750, 0.06, "sine")
                 case "gameover":
                     self._cache[sound_type] = self._create_tone(220, 0.4, "square")
+                case "lowtime":
+                    self._cache[sound_type] = self._create_tone(330, 0.15, "square")
                 case _:
                     self._cache[sound_type] = self._create_tone(440, 0.05, "square")
 

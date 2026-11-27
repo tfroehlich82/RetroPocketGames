@@ -39,7 +39,7 @@ Tuning tips: lowering the spawn floor (0.35) makes the late game harder. Raising
 | Parameter | Value | Effect |
 | :--- | :--- | :--- |
 | `gravity` | 950 px/s² | Downward acceleration. Higher values make jumps shorter and falls faster. |
-| `jump_speed` | -420 px/s | Initial jump velocity. Jump height is about v²/(2g), roughly 93 px. |
+| `jump_speed` | -420 px/s | Initial jump velocity. Jump height is about v²/(2g), roughly 93 px; horizontal reach at equal height is roughly 140 px. |
 | `move_speed` | 160 px/s | Horizontal walking speed. |
 | Stomp bounce | `pvy = -260` px/s | Upward bounce after stomping an enemy. |
 | Fireball speed | 320 px/s | Projectile speed of the fire flower. |
@@ -48,27 +48,108 @@ Tuning tips: lowering the spawn floor (0.35) makes the late game harder. Raising
 | Starting lives | 3 | |
 | `PLAYER_W` / `PLAYER_H` | 16 / 20 px | Collision box size. |
 
-### Level Layout
+Collision is resolved per axis (horizontal first, then vertical). Tall blocks
+(stairs, the power-up pedestal) must be climbed by jumping alongside them;
+walking into them blocks movement.
+
+### Scrolling World and Camera
 
 | Parameter | Value | Effect |
 | :--- | :--- | :--- |
+| `LEVEL_WIDTH_BASE` | 6400 px | World width of a level. Set by the measurement gate below. |
+| `FINISH_WIDTH` | 300 px | Enemy-free final run into the goal flag. |
+| `CAM_SPEED` | 8.0 | Exponential smoothing factor of the camera follow. |
+| `CAM_LOOKAHEAD` | 40 px | Look-ahead offset into the facing direction. |
+| `CAM_ANCHOR` | 128 px | Screen x position the camera target is centered on. |
 | `MAX_LEVELS` | 20 | Number of levels. |
 | `GROUND_Y` | 205 | Y position of the ground surface. |
-| `GOAL_X` | 300 | X position that completes the level. |
-| `FIRST_TIER_Y` / `TIER_HEIGHTS` | 150 / (150, 125, 100, 75) | Heights of floating platform tiers. |
-| `MAX_RISE` | 70 px | Maximum vertical gap between platform tiers, so each platform stays reachable with a jump. |
 | `LEVEL_SEED_BASE` | 7919 | Level `n` uses seed `7919 + n`, so every level is reproducible. |
+
+Measurement gate (plan 01 §3.1): a scripted reference run measured a sustained
+traversal speed of ~160 px/s (essentially walk speed; terrain only slows a
+standing/stopping player). 60 s of pure running would need 9600 px, above the
+plan's 3200–6400 px clamp, so the width was set to 6400 px: roughly 40 s of
+pure running plus enemy and platforming overhead for a human player, matching
+the 60 s target. The debug overlay (`POCKET_DEBUG_PLATFORMER=1`) shows
+`level_time`, `px` and the effective speed for re-measurement. Level time is
+tracked in the dedicated `level_time` counter (`elapsed_time` advances via the
+base class wrapper and must not be used for this).
+
+### Level Timer
+
+| Parameter | Value | Effect |
+| :--- | :--- | :--- |
+| `TIMER_BASE` | 80.0 s | Time limit at level 1. |
+| `TIMER_DECREMENT` | 1.0 s per level | Level `n` gets `80 - (n - 1)` seconds (level 20: 61 s). |
+| `TIMER_FLOOR` | 55.0 s | Lower bound of the time limit. |
+| `CLOCK_BONUS` | 5.0 s | Time added by a clock pickup, bankable up to `time_limit + CLOCK_BONUS`. |
+| `LOW_TIME_AT` | 10.0 s | Below this the HUD turns red and the one-shot `lowtime` cue plays. |
+
+Running out of time costs a life (bypassing the fire flower) and respawns the
+player with the full time limit restored. The goal flag is checked before the
+timer, so the winning frame is never scored as a time-out. A star is cleared
+on respawn.
+
+### Chunk-Based Level Generation
+
+Levels are generated left to right from seeded chunks until the width is
+filled, then a `finish` chunk is appended. The budget controls difficulty
+density: `budget = 6 + level // 3`; tier-2 chunks unlock at level 5, tier-3 at
+level 10. Higher levels weight harder chunks more.
+
+| Chunk | Width | Tier | Contents |
+| :--- | :--- | :--- | :--- |
+| `flat` | 240–360 | 1 | Ground run, 0–2 walkers, coins, optional clock |
+| `pit` | 200–320 | 1 | 1–2 ground gaps (40–80 px), coin arc, optional walker |
+| `platform_chain` | 360–640 | 1 | 2–4 floating platforms over a pit, coins, optional clock |
+| `stairs` | 200–320 | 1 | 16 px steps (a jump is required per step) |
+| `enemy_arena` | 320–480 | 2 | Wide flat section with 2–4 mixed enemies |
+| `spike_corridor` | 240–400 | 2 | 2–4 evenly spaced spikes |
+| `gap_flight` | 320–480 | 2 | Long pit crossed by single-tier platforms |
+| `gauntlet` | 320–480 | 3 | Spikes plus charger/jumper (and spiky from level 12) |
+| `powerup_pedestal` | 120–200 | — | Pedestal (55 px rise) with the level's power-up |
+| `finish` | 300 | — | Enemy-free run into the goal flag |
+
+Guarantees (enforced by the generator, asserted by tests for all 20 levels):
+
+| Invariant | Rule |
+| :--- | :--- |
+| Max ground gap | ≤ 80 px (`MAX_PIT`) |
+| Max rise between standing surfaces | ≤ 55 px (`MAX_RISE`) |
+| Floating platform gap (edge-to-edge) | ≥ 70 px and ≤ `GAP_REACH (140) - rise` |
+| Platform width | 48–90 px |
+| Spawn chunk / finish chunk | no enemies |
+| Pedestal power-up | exactly one per level (life/gun/star) |
+| Clocks | at most 2 per level, from level 3, chance 0.15 per eligible chunk |
+| Debut levels | the new enemy kind is guaranteed to appear |
+| Hazards | every level from 5 has at least one hazard chunk |
+
+The coupled gap/rise rule comes from jump math: horizontal reach shrinks as
+the landing rises (rise 0 → ~141 px, rise 55 → ~90 px). Gaps are measured
+edge-to-edge, not center-to-center.
 
 ### Difficulty Scaling per Level
 
 | Element | Formula | Effect |
 | :--- | :--- | :--- |
-| Pits | `min(3, (level - 1) // 4)` pits, width `min(56, 24 + level * 2)` | More and wider gaps in the ground. |
-| Floating platforms | `min(7, 3 + level // 4)` | More platforms at higher levels. |
-| Walker enemies | `min(5, 1 + level // 4)`, speed `40 + level * 3` px/s | More and faster patrol enemies. |
-| Flyer enemies | from level 6, `min(3, (level - 5) // 5 + 1)`, speed `50 + level * 2.5` px/s | Sine-wave flyers with ±18 px amplitude. |
-| Spikes | from level 11, `min(3, (level - 10) // 4 + 1)` | Ground hazards. |
-| Power-up order | `life, gun, star, life` (repeating) | Power-up type by level. |
+| Difficulty budget | `6 + level // 3` | More hard chunks at higher levels. |
+| Minimum enemy count | `2 + level // 2` | Monotonically growing guarantee. |
+| Walker speed | `40 + level * 3` px/s | Faster patrols at higher levels. |
+| Enemy debuts | jumper 4, flyer 6, charger 8, spitter 10, spiky 12 | New skills appear gradually. |
+
+### Enemies
+
+| Enemy | Skill | Key parameters |
+| :--- | :--- | :--- |
+| Walker | Patrols on its surface. | speed `40 + level * 3` px/s |
+| Jumper | Patrols and hops every 1.2–2.0 s. | hop `vy = -300` px/s |
+| Flyer | Sine-wave flight with ±18 px amplitude. | speed `50 + level * 2.5` px/s |
+| Charger | Rushes at 2.2x speed when the player is within ±24 px vertical and 160 px horizontal; 1 s cooldown afterwards. | clamped to its patrol bounds |
+| Spitter | Stationary, fires horizontally every 2.5 s at the player within 200 px. | shot speed 130 px/s, shot TTL 4 s |
+| Spiky | Cannot be stomped — any contact damages the player. Only gunfire or a star kills it. | 0.8x walker speed |
+
+Spitter shots live in `enemy_projectiles` (separate from player fireballs),
+are destroyed on platform contact, on viewport exit and on TTL expiry.
 
 ### Power-ups
 
@@ -77,8 +158,10 @@ Tuning tips: lowering the spawn floor (0.35) makes the late game harder. Raising
 | Life | +1 life. |
 | Gun (fire flower) | Enables shooting with Z. Absorbs one hit. |
 | Star | Invulnerability for `STAR_DURATION`. Enemies are destroyed on contact. |
+| Clock | +5 s time (bankable up to `time_limit + 5`), max 2 per level. |
 
-Scoring: stomping or star-killing an enemy gives 100 points. A fireball kill gives 150 points.
+Scoring: coin 10, stomp/star kill 100, fireball kill 150, gun 200, star 250,
+clock 50, life 300, level completion 500.
 
 ---
 

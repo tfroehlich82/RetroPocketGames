@@ -74,7 +74,7 @@ BaseGame provides fundamental functionality and state management for game applic
 
 ### __init__
 
-`def __init__(self, engine, game_name: str) -> None`
+`def __init__(self, engine, game_name: str, tuning_file: Path | None=None) -> None`
 
 ### is_control_pressed
 

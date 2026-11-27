@@ -365,6 +365,10 @@ class GravitySlingGame(BaseGame):
             for _ in range(6)
         ]
         light = (-0.4767, -0.5722, 0.6677)
+        if ring:
+            rx, ry = int(r * 1.9), int(r * 0.42)
+            rect = pygame.Rect(center - rx, center - ry, rx * 2, ry * 2)
+            pygame.draw.ellipse(surf, (200, 180, 150, 90), rect.inflate(-6, -4), 1)
         for iy in range(size):
             for ix in range(size):
                 dx = (ix - center + 0.5) / r
@@ -381,12 +385,10 @@ class GravitySlingGame(BaseGame):
                 if not emissive:
                     red, green, blue = (_clamp_channel(red * shade), _clamp_channel(green * shade), _clamp_channel(blue * shade))
                 surf.set_at((ix, iy), (red, green, blue, 255))
-
         if ring:
             rx, ry = int(r * 1.9), int(r * 0.42)
             rect = pygame.Rect(center - rx, center - ry, rx * 2, ry * 2)
             pygame.draw.ellipse(surf, (230, 210, 170, 150), rect, 2)
-            pygame.draw.ellipse(surf, (200, 180, 150, 90), rect.inflate(-6, -4), 1)
         return surf
 
     def _build_field(self, p: dict) -> pygame.Surface:

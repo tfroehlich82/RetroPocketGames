@@ -1,0 +1,46 @@
+{
+  "player": {
+    "move_speed": 160.0,
+    "jump_speed": -420.0,
+    "gravity": 950.0
+  },
+  "camera": {
+    "speed": 8.0,
+    "lookahead": 40.0,
+    "anchor": 128.0
+  },
+  "timer": {
+    "base": 80.0,
+    "decrement": 1.0,
+    "floor": 55.0,
+    "clock_bonus": 5.0,
+    "low_time_at": 10.0
+  },
+  "level": {
+    "width": 6400,
+    "finish_width": 300,
+    "max_pit": 80,
+    "gap_min": 70,
+    "gap_reach": 140,
+    "max_rise": 55
+  },
+  "enemies": {
+    "walker_speed_base": 40.0,
+    "jumper_vy": -300.0,
+    "jumper_interval_min": 1.2,
+    "jumper_interval_max": 2.0,
+    "charger_multiplier": 2.2,
+    "charger_range_x": 160.0,
+    "charger_range_y": 24.0,
+    "charger_cooldown": 1.0,
+    "spitter_interval": 2.5,
+    "spitter_range": 200.0,
+    "spitter_shot_speed": 130.0
+  },
+  "items": {
+    "coin_score": 10,
+    "clock_bonus_score": 50,
+    "clock_chance": 0.15,
+    "max_clocks": 2
+  }
+}

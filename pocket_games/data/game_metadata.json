@@ -295,15 +295,15 @@
     },
     "Pixel Platformer": {
         "de": {
-            "desc": "Mario-Jump-and-Run.\n20 Level in vier Welten.",
-            "goal": "Erreiche die Fahne in allen\n20 Leveln und überlebe.",
-            "gameplay": "Stampfe Gegner, sammle Power-ups\nund Münzen für Punkte.",
+            "desc": "Mario-Jump-and-Run.\n20 scrollende Level in vier Welten.",
+            "goal": "Erreiche die Fahne in allen 20 Leveln,\nbevor die Zeit abl\u00e4uft.",
+            "gameplay": "Stampfe Gegner, sammle M\u00fcnzen, Uhren und\nPower-ups. Jedes Level gibt 1 Sekunde weniger Zeit!",
             "controls": "D-Pad/WASD: Laufen, A: Springen\nZ: Schiessen"
         },
         "en": {
-            "desc": "Mario inspired platformer.\n20 levels across four worlds.",
-            "goal": "Reach the flag in all 20 levels.\nSurvive the enemies and hazards.",
-            "gameplay": "Stomp enemies, collect power-ups\nand coins for points.",
+            "desc": "Mario inspired scrolling platformer.\n20 levels across four worlds.",
+            "goal": "Reach the flag in all 20 levels\nbefore the timer runs out.",
+            "gameplay": "Stomp enemies, collect coins, clocks and\npower-ups. Every level gives 1 second less time!",
             "controls": "D-Pad/WASD: Move, A: Jump\nZ: Shoot"
         }
     },
