@@ -1,6 +1,6 @@
 # 🕹️ Retro Game Collection for Raspberry Pi Handhelds
 
-Welcome to the official manual and documentation for the **Retro Game Collection for Handhelds**! Built with Python 3.12 and Pygame-ce, this suite offers **23 arcade and puzzle games** optimized for 3.5" handheld displays ($320 \times 240$ virtual resolution) with full touch and D-Pad controls, high score persistence, and procedural sound synthesis.
+Welcome to the official manual and documentation for the **Retro Game Collection for Handhelds**! Built with Python 3.12 and Pygame-ce, this suite offers **22 arcade and puzzle games** optimized for 3.5" handheld displays ($320 \times 240$ virtual resolution) with full touch and D-Pad controls, high score persistence, and procedural sound synthesis.
 
 ---
 
@@ -401,18 +401,6 @@ The handheld features a unified dual-input scheme:
   * **Button A / Space / Up:** Jump.
 
   * **Z:** Shoot fireballs (with fire flower).
-
-### 23. Cyber Flipper
-
-* **Goal:** Clear all five pinball tables by reaching each table's score target before you run out of balls.
-
-* **Gameplay:** Virtual pinball on a 320x240 table. Each of the five tables has its own theme, gravity, bumper ring and wall layout. Keep the ball alive with the flippers, hit bumpers for points, and launch the ball with the plunger. Three balls per table.
-
-* **Controls:**
-
-  * **Left / Right Flipper (Z / X or D-Pad Left / Right):** Swing the flippers.
-
-  * **Plunger (Space / Enter / D-Pad Down, hold and release):** Charge and launch the ball.
 
 ---
 

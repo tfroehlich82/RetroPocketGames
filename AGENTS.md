@@ -6,7 +6,7 @@ This document is intended for automated coding agents (e.g. Junie, Copilot, Clau
 
 ## 1. Project Overview
 
-- **Purpose:** A collection of 23 retro arcade and puzzle games for handheld devices (Raspberry Pi with a 3.5" display) and desktop systems (Linux, Windows).
+- **Purpose:** A collection of 22 retro arcade and puzzle games for handheld devices (Raspberry Pi with a 3.5" display) and desktop systems (Linux, Windows).
 - **Language / Engine:** Python 3.12+, `pygame-ce` (dependency as defined in `pyproject.toml`).
 - **Package name:** `retro-pocket-games`; for the current version see `pyproject.toml`.
 - **Entry point:** `pocket_games/main.py` → `main()` creates an `Engine` (title "Retro Pocket Collection") and starts the `MainMenu` scene (`pocket_games/ui/menu.py`). The console script `pocket-games` is wired to this in `pyproject.toml`.
@@ -144,7 +144,7 @@ Communication with users follows the users' language. The code remains commented
 
 ## 7. Game Overview
 
-All 23 games are modules in `pocket_games/games/`. Overview (genre):
+All 22 games are modules in `pocket_games/games/`. Overview (genre):
 
 | Game | Module | Genre |
 | :--- | :--- | :--- |
@@ -170,9 +170,8 @@ All 23 games are modules in `pocket_games/games/`. Overview (genre):
 | Sonic Pulse | `sonic_pulse.py` | Timing |
 | Cyber Grid Chomp | `cyber_grid_chomp.py` | Pac-Man style maze |
 | Pixel Platformer | `pixel_platformer.py` | Platformer |
-| Cyber Flipper | `cyber_flipper.py` | Pinball |
 
-The menu (`ui/menu.py`) lists exactly these 23 games. Their display names are also the keys in `game_metadata.json`.
+The menu (`ui/menu.py`) lists exactly these 22 games. Their display names are also the keys in `game_metadata.json`.
 
 Every game follows these patterns:
 - Balancing constants at module level or in the corresponding tuning file.

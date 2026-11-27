@@ -95,7 +95,9 @@ class BaseGame:
         "up": [pygame.K_UP, pygame.K_w],
         "down": [pygame.K_DOWN, pygame.K_s],
         "action": [pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_z],
-        "back": [pygame.K_ESCAPE, pygame.K_BACKSPACE, pygame.K_x, pygame.K_b]
+        "back": [pygame.K_ESCAPE, pygame.K_BACKSPACE, pygame.K_x, pygame.K_b],
+        "nudge_left": [pygame.K_q],
+        "nudge_right": [pygame.K_e]
     }
 
     def __init_subclass__(cls, **kwargs):

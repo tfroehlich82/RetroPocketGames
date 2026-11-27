@@ -82,14 +82,13 @@ class TestSettingsAndHighScores(unittest.TestCase):
         self.assertTrue(screen.active)
         self.assertEqual(screen.scroll_offset, 0)
 
-        # Überprüfen, ob exakt alle 20 Spiele in derselben Reihenfolge wie im Menü vorhanden sind
+        # Überprüfen, ob exakt alle Spiele in derselben Reihenfolge wie im Menü vorhanden sind
         game_keys = list(GAME_METADATA.keys())
-        self.assertEqual(len(game_keys), 23)
+        self.assertEqual(len(game_keys), 22)
         self.assertEqual(game_keys[0], "Pixel Drop")
         self.assertEqual(game_keys[1], "Circuit Breaker")
-        self.assertEqual(game_keys[-3], "Cyber Grid Chomp")
-        self.assertEqual(game_keys[-2], "Pixel Platformer")
-        self.assertEqual(game_keys[-1], "Cyber Flipper")
+        self.assertEqual(game_keys[-2], "Cyber Grid Chomp")
+        self.assertEqual(game_keys[-1], "Pixel Platformer")
 
     def test_highscore_screen_rendering(self) -> None:
         engine = MockEngine()

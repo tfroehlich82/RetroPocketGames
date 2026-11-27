@@ -2,8 +2,8 @@
     "Pixel Drop": {
         "de": {
             "desc": "Klassisches Tetris-Puzzle mit fallenden Steinen.",
-            "goal": "Staple Blöcke sauber und räume Reihen ab.",
-            "gameplay": "Alle 10 geräumten Reihen steigt das\nLevel und die Geschwindigkeit.",
+            "goal": "Staple Bl\u00f6cke sauber und r\u00e4ume Reihen ab.",
+            "gameplay": "Alle 10 ger\u00e4umten Reihen steigt das\nLevel und die Geschwindigkeit.",
             "controls": "D-Pad: Bewegen / Drehen / Soft Drop"
         },
         "en": {
@@ -31,7 +31,7 @@
         "de": {
             "desc": "Rasanter Cyberpunk-Endless-Runner.",
             "goal": "Weiche Hindernissen aus.",
-            "gameplay": "Springe über Spikes und Blockaden.\nSteigende Geschwindigkeit.",
+            "gameplay": "Springe \u00fcber Spikes und Blockaden.\nSteigende Geschwindigkeit.",
             "controls": "Leertaste / D-Pad Oben / Touch (Springen)"
         },
         "en": {
@@ -44,7 +44,7 @@
     "Byte Hopper": {
         "de": {
             "desc": "Vertikale Jump-and-Run-Plattform-Action.",
-            "goal": "Springe über Speicherregister so hoch\nwie möglich.",
+            "goal": "Springe \u00fcber Speicherregister so hoch\nwie m\u00f6glich.",
             "gameplay": "Nutze statische, horizontal und vertikal\nschwingende Plattformen.",
             "controls": "D-Pad: Bewegen / Oben: Springen"
         },
@@ -86,8 +86,8 @@
     "Retro Pong 2077": {
         "de": {
             "desc": "High-Tech-Evolution des Arcade-Klassikers.",
-            "goal": "Schlage den Energieball zurück und besiege\nden Gegner.",
-            "gameplay": "Schnelle Ballwechsel und präzise Paddel-Action.",
+            "goal": "Schlage den Energieball zur\u00fcck und besiege\nden Gegner.",
+            "gameplay": "Schnelle Ballwechsel und pr\u00e4zise Paddel-Action.",
             "controls": "D-Pad Oben / Unten (Paddel bewegen)"
         },
         "en": {
@@ -100,7 +100,7 @@
     "Bug Hunter": {
         "de": {
             "desc": "Schnelles Arcade-Such- und Tipp-Spiel.",
-            "goal": "Zertrümmere digitale Bugs vor Ablauf des\nTimers.",
+            "goal": "Zertr\u00fcmmere digitale Bugs vor Ablauf des\nTimers.",
             "gameplay": "Reagiere blitzschnell auf erscheinende\nSystem-Bugs.",
             "controls": "Touch / Mausklick (Bugs antippen)"
         },
@@ -114,8 +114,8 @@
     "Cyber Snake": {
         "de": {
             "desc": "Klassisches Schlangen-Spiel im Cyber-Design.",
-            "goal": "Sammle Datenpakete, ohne Wände zu treffen.",
-            "gameplay": "Steuere die Cyber-Schlange geschickt über\ndas Raster.",
+            "goal": "Sammle Datenpakete, ohne W\u00e4nde zu treffen.",
+            "gameplay": "Steuere die Cyber-Schlange geschickt \u00fcber\ndas Raster.",
             "controls": "D-Pad / WASD (Richtung ?ndern)"
         },
         "en": {
@@ -128,7 +128,7 @@
     "Matrix Invaders": {
         "de": {
             "desc": "Vertikaler Cyberpunk-Space-Shooter.",
-            "goal": "Vernichte anstürmende Drohnen, Speeders\nund Tanks.",
+            "goal": "Vernichte anst\u00fcrmende Drohnen, Speeders\nund Tanks.",
             "gameplay": "Nutze Laser-Upgrades und Energieschilde\ngegen den Breach.",
             "controls": "D-Pad: Bewegen | Space: Feuer"
         },
@@ -142,8 +142,8 @@
     "Bit Blaster": {
         "de": {
             "desc": "Klassisches Brick-Breaker-Spiel.",
-            "goal": "Zerstöre alle Datensteine mit dem Energieball.",
-            "gameplay": "Fange den Ball mit dem Paddle ab und\nräume das Feld.",
+            "goal": "Zerst\u00f6re alle Datensteine mit dem Energieball.",
+            "gameplay": "Fange den Ball mit dem Paddle ab und\nr\u00e4ume das Feld.",
             "controls": "D-Pad Links / Rechts (Paddle bewegen)"
         },
         "en": {
@@ -157,7 +157,7 @@
         "de": {
             "desc": "High-Speed-Autobahnrennen im Cyber-Space.",
             "goal": "Weiche entgegenkommendem Verkehr und\nHindernissen aus.",
-            "gameplay": "Manövriere mit Höchstgeschwindigkeit\ndurch den Verkehr.",
+            "gameplay": "Man\u00f6vriere mit H\u00f6chstgeschwindigkeit\ndurch den Verkehr.",
             "controls": "D-Pad Links / Rechts (Lenken)"
         },
         "en": {
@@ -172,7 +172,7 @@
             "desc": "Logik-Code-Knacker-Puzzle.",
             "goal": "Errate die 4-stellige Sicherheitskombination.",
             "gameplay": "Kombiniere Ziffern vor Ablauf des\nSystem-Lockouts.",
-            "controls": "D-Pad: Ziffern wählen | Enter: Bestätigen"
+            "controls": "D-Pad: Ziffern w\u00e4hlen | Enter: Best\u00e4tigen"
         },
         "en": {
             "desc": "Logic code-breaking puzzle.",
@@ -184,8 +184,8 @@
     "Kernel Panic": {
         "de": {
             "desc": "System-Verteidigungsspiel gegen Speicherlecks.",
-            "goal": "Flicke fallende Memory-Leaks, bevor der\nRAM überläuft.",
-            "gameplay": "Klicke auf abstürzende\nCode-Blöcke (ERR, NULL).",
+            "goal": "Flicke fallende Memory-Leaks, bevor der\nRAM \u00fcberl\u00e4uft.",
+            "gameplay": "Klicke auf abst\u00fcrzende\nCode-Bl\u00f6cke (ERR, NULL).",
             "controls": "Touch / Mausklick (Lecks patchen)"
         },
         "en": {
@@ -198,8 +198,8 @@
     "Orbital Defense": {
         "de": {
             "desc": "Planetares Verteidigungsspiel.",
-            "goal": "Schätze den Reaktor-Kern vor\neintreffenden Meteoren.",
-            "gameplay": "Rotiere den Energieschild präzise,\num Weltraummüll abzuwehren.",
+            "goal": "Sch\u00e4tze den Reaktor-Kern vor\neintreffenden Meteoren.",
+            "gameplay": "Rotiere den Energieschild pr\u00e4zise,\num Weltraumm\u00fcll abzuwehren.",
             "controls": "D-Pad Links / Rechts (Schild rotieren)"
         },
         "en": {
@@ -213,7 +213,7 @@
         "de": {
             "desc": "High-Speed-Zeitparadoxon-Spiel.",
             "goal": "Sammle Fragmente und meide deinen\neigenen Echo-Trail.",
-            "gameplay": "Jede Bewegung hinterlässt ein\ngefährliches Zeit-Echo.",
+            "gameplay": "Jede Bewegung hinterl\u00e4sst ein\ngef\u00e4hrliches Zeit-Echo.",
             "controls": "D-Pad / WASD (Navigation)"
         },
         "en": {
@@ -225,10 +225,10 @@
     },
     "Sonic Pulse": {
         "de": {
-            "desc": "Rhythmus-Timing-Präzisionsspiel.",
+            "desc": "Rhythmus-Timing-Pr\u00e4zisionsspiel.",
             "goal": "Triff kollabierende Energie-Ringe\nim exakten Moment.",
-            "gameplay": "Baue Combos auf und halte die\nSystemintegrität aufrecht.",
-            "controls": "Leertaste / A-Button / Klick (Puls auslösen)"
+            "gameplay": "Baue Combos auf und halte die\nSystemintegrit\u00e4t aufrecht.",
+            "controls": "Leertaste / A-Button / Klick (Puls ausl\u00f6sen)"
         },
         "en": {
             "desc": "Rhythm timing precision game.",
@@ -240,7 +240,7 @@
     "Gravity Sling": {
         "de": {
             "desc": "Astrodynamisches Physik-Puzzle.",
-            "goal": "Manövriere durch Gravitationsfelder.",
+            "goal": "Man\u00f6vriere durch Gravitationsfelder.",
             "gameplay": "Nutze die Schwerkraft von Planeten,\num Kristalle zu sammeln.",
             "controls": "D-Pad / Touch (Schub geben)"
         },
@@ -254,8 +254,8 @@
     "Glitch Runner": {
         "de": {
             "desc": "Reaktionsschneller Plattform-Runner.",
-            "goal": "Überlebe den Plattform-Wechsel\nim Glitch-Modus.",
-            "gameplay": "Kurze Sprünge und schnelles\nTiming im digitalen Raster.",
+            "goal": "\u00dcberlebe den Plattform-Wechsel\nim Glitch-Modus.",
+            "gameplay": "Kurze Spr\u00fcnge und schnelles\nTiming im digitalen Raster.",
             "controls": "D-Pad Oben / Space (Schnellstart-Sprung)"
         },
         "en": {
@@ -268,9 +268,9 @@
     "Aether Defender": {
         "de": {
             "desc": "Farbbasiertes Taktik-Shooter-Spiel.",
-            "goal": "Absorbiere feindliche Drohnen mit\npassender Schild-Polarität.",
-            "gameplay": "Wechsle im richtigen Moment die\nPolarität (Cyan/Magenta).",
-            "controls": "D-Pad: Bewegen | Space: Polarität wechseln"
+            "goal": "Absorbiere feindliche Drohnen mit\npassender Schild-Polarit\u00e4t.",
+            "gameplay": "Wechsle im richtigen Moment die\nPolarit\u00e4t (Cyan/Magenta).",
+            "controls": "D-Pad: Bewegen | Space: Polarit\u00e4t wechseln"
         },
         "en": {
             "desc": "Color-based tactical shooter game.",
@@ -281,8 +281,8 @@
     },
     "Cyber Grid Chomp": {
         "de": {
-            "desc": "Neon-Labyrinth im Pac-Man-Stil.\nFünf Sektoren, immer schlimmer.",
-            "goal": "Sammle alle Datenbits pro Sektor\nund überlebe bis Sektor 5.",
+            "desc": "Neon-Labyrinth im Pac-Man-Stil.\nF\u00fcnf Sektoren, immer schlimmer.",
+            "goal": "Sammle alle Datenbits pro Sektor\nund \u00fcberlebe bis Sektor 5.",
             "gameplay": "Phantome jagen dich.\nOverclock-Pillen kehren sie um.",
             "controls": "D-Pad / WASD (Lenken)"
         },
@@ -305,20 +305,6 @@
             "goal": "Reach the flag in all 20 levels\nbefore the timer runs out.",
             "gameplay": "Stomp enemies, collect coins, clocks and\npower-ups. Every level gives 1 second less time!",
             "controls": "D-Pad/WASD: Move, A: Jump\nZ: Shoot"
-        }
-    },
-    "Cyber Flipper": {
-        "de": {
-            "desc": "Virtueller Flipper mit 5 Leveln.\nJedes Level hat ein eigenes Thema.",
-            "goal": "Erreiche das Punkteziel jedes Tisches\nund schaffe alle 5 Level.",
-            "gameplay": "Halte den Ball mit den Flippern im Spiel.\nBumper bringen Punkte und Tempo.",
-            "controls": "Z / X oder D-Pad: Flipper\nLeertaste: Plunger halten/loslassen"
-        },
-        "en": {
-            "desc": "Virtual pinball table with 5 levels.\nEach level has its own theme.",
-            "goal": "Reach each table's score target\nand clear all 5 levels.",
-            "gameplay": "Keep the ball alive with the flippers.\nBumpers give points and speed.",
-            "controls": "Z / X or D-Pad: Flippers\nSpace: Hold and release plunger"
         }
     }
 }

@@ -7,7 +7,6 @@ os.environ["SDL_VIDEODRIVER"] = "dummy"
 import pygame
 
 from pocket_games.games.base import GAME_METADATA
-from pocket_games.games.cyber_flipper import CyberFlipperGame
 from pocket_games.ui.menu import MainMenu
 
 
@@ -26,14 +25,6 @@ class TestMainMenuGameList(unittest.TestCase):
     def setUp(self) -> None:
         self.menu = MainMenu(MockEngine())
 
-    def test_cyber_flipper_is_listed_in_menu(self) -> None:
-        names = [name for name, _ in self.menu.games]
-        self.assertIn("Cyber Flipper", names)
-
-    def test_cyber_flipper_maps_to_game_class(self) -> None:
-        mapping = dict(self.menu.games)
-        self.assertIs(mapping["Cyber Flipper"], CyberFlipperGame)
-
     def test_every_menu_game_has_metadata(self) -> None:
         for name, _ in self.menu.games:
             self.assertIn(name, GAME_METADATA)
@@ -42,8 +33,8 @@ class TestMainMenuGameList(unittest.TestCase):
         names = [name for name, _ in self.menu.games]
         self.assertEqual(len(names), len(set(names)))
 
-    def test_cyber_flipper_is_last_game_before_system_items(self) -> None:
-        self.assertEqual(self.menu.games[-1][0], "Cyber Flipper")
+    def test_last_game_is_before_system_items(self) -> None:
+        self.assertEqual(self.menu.games[-1][0], "Pixel Platformer")
         self.assertEqual(self.menu.menu_items[len(self.menu.games)][0], "Settings")
 
 

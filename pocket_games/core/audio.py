@@ -108,6 +108,12 @@ class AudioManager:
                     self._cache[sound_type] = self._create_tone(220, 0.4, "square")
                 case "lowtime":
                     self._cache[sound_type] = self._create_tone(330, 0.15, "square")
+                case "tilt":
+                    self._cache[sound_type] = self._create_tone(600, 0.1, "square")
+                case "multiball":
+                    self._cache[sound_type] = self._create_tone(350, 0.1, "sine")
+                case "jackpot":
+                    self._cache[sound_type] = self._create_tone(1500, 0.5, "square")
                 case _:
                     self._cache[sound_type] = self._create_tone(440, 0.05, "square")
 
