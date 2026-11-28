@@ -40,6 +40,19 @@ class TestChronoShiftGame(unittest.TestCase):
         game.update(0.1)
         self.assertFalse(game.game_over)
 
+    def test_render_all_zones_and_damage_states(self) -> None:
+        engine = MockEngine()
+        game = ChronoShiftGame(engine)
+        game.showing_intro = False
+        surface = pygame.Surface((320, 240))
+        for zone in (1, 2, 3):
+            game.level = zone
+            game.px, game.py = 160.0, 120.0
+            game.trail = [(150.0, 110.0), (140.0, 100.0)]
+            game.hit_flash = 0.2
+            game.banner_timer = 1.0
+            game.render(surface)  # smoke: zone backdrop, orb, anomalies, banner
+
 
 if __name__ == "__main__":
     unittest.main()

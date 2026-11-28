@@ -244,6 +244,8 @@ The fall speed formula from the developer guide is `t_drop = max(0.1, 0.6 - line
 | Block rows | `min(6, 4 + (level - 1) // 5)` | More rows at higher levels. Columns fixed at 7. |
 | Block HP | 2 for level 10+ in row 0 on even columns, else 1 | Multi-hit bricks. |
 | Score per brick | `25 * level` | Points for destroying a brick. |
+| Power-up bricks | 1 per level | One single-hit brick carries an extra-life capsule; chosen deterministically per level, preferring 1-HP bricks. |
+| Capsule fall speed | `powerups.fall_speed` = 60 px/s | Falling speed of the dropped capsule. Catch it with the paddle for +1 life. |
 | Ball loss | ball top below y = 240 | Costs one life. |
 
 Tuning tips: paddle width and the ball speed ramp together make later levels harder. Adjust the 3 px and 7 px/s steps to change the curve.

@@ -48,6 +48,20 @@ class TestAetherDefenderGame(unittest.TestCase):
         game.color_state = (game.color_state + 1) % 3
         self.assertEqual(game.color_state, 0)
 
+    def test_render_both_color_states_with_enemy(self) -> None:
+        engine = MockEngine()
+        game = AetherDefenderGame(engine)
+        game.showing_intro = False
+        game.enemies.append(
+            {"x": 100.0, "y": 80.0, "color": 1, "shape": 1, "rot": 0.5, "speed": 80.0}
+        )
+        surface = pygame.Surface((320, 240))
+        for state in (0, 1):
+            game.color_state = state
+            game.switch_flash = 0.1
+            game.hit_flash = 0.1
+            game.render(surface)  # smoke: backdrop, tint, core, drone, HUD
+
 
 if __name__ == "__main__":
     unittest.main()

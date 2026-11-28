@@ -17,30 +17,33 @@ from pocket_games.core.physics import check_circle_collision
 from pocket_games.games.base import BaseGame
 
 MAX_LEVELS = 5
-TILE_SIZE = 20
-ORIGIN_X = 10
-ORIGIN_Y = 10
+TILE_SIZE = 16
+ORIGIN_X = 16
+ORIGIN_Y = 12
 LAYOUT = (
-    "###############",
-    "#........#....#",
-    "#.#.#.#.#.#.#.#",
-    "#..#..........#",
-    "#.#.#.#.#.#.#.#",
-    "#..........#..#",
-    "#.#.#.#.#.#.#.#",
-    "#....#........#",
-    "###############",
+    "##################",
+    "#...#........#...#",
+    "#.#.#.######.#.#.#",
+    "#.#............#.#",
+    "#.#.#.#.##.#.#.#.#",
+    "....#........#....",
+    "#.#.#.#.##.#.#.#.#",
+    "#.#..#......#..#.#",
+    "#...#.#.##.#.#...#",
+    "#.#.#........#.#.#",
+    "#.#.#.#.##.#.#.#.#",
+    "##################",
 )
 GRID_COLS = len(LAYOUT[0])
 GRID_ROWS = len(LAYOUT)
+TUNNEL_ROW = 5
 DIRECTIONS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 PLAYER_SPAWN_TILE = (7, 7)
-PLAYER_SPAWN = (160.0, 160.0)
-POWER_PILL_TILES = ((1, 1), (13, 1), (1, 7), (13, 7))
+POWER_PILL_TILES = ((1, 1), (16, 1), (1, 10), (16, 10))
 SPAWN_INVULNERABILITY = 2.0
 LEVEL_SEED_BASE = 4242
 PHANTOM_COUNTS = (3, 3, 4, 4, 5)
-PHANTOM_SPAWNS = ((7, 1), (1, 4), (13, 4), (7, 5), (11, 7))
+PHANTOM_SPAWNS = ((7, 1), (1, 4), (16, 4), (5, 8), (12, 8))
 PHANTOM_COLORS = ((255, 50, 80), (255, 150, 0), (0, 220, 255), (200, 50, 255), (120, 255, 60))
 
 
@@ -55,6 +58,27 @@ def _tile_center(tile: tuple[int, int]) -> tuple[float, float]:
         ORIGIN_X + tile[0] * TILE_SIZE + TILE_SIZE / 2,
         ORIGIN_Y + tile[1] * TILE_SIZE + TILE_SIZE / 2,
     )
+
+
+def _wrap_horizontally(tile: tuple[int, int]) -> tuple[int, int] | None:
+    """
+    Returns the horizontally wrapped tile for the tunnel row, or None when the
+    tile is not a tunnel exit. Leaving the maze on the left re-enters on the
+    right edge of the same row and vice versa.
+
+    :param tile: The tile that would leave the grid horizontally.
+    :return: The wrapped tile on the opposite edge, or None.
+    """
+    if tile[1] != TUNNEL_ROW:
+        return None
+    if tile[0] < 0:
+        return (GRID_COLS - 1, TUNNEL_ROW)
+    if tile[0] >= GRID_COLS:
+        return (0, TUNNEL_ROW)
+    return None
+
+
+PLAYER_SPAWN = _tile_center(PLAYER_SPAWN_TILE)
 
 
 def _build_blocked_tiles() -> frozenset[tuple[int, int]]:
@@ -83,7 +107,12 @@ def _open_neighbors(tile: tuple[int, int]) -> list[tuple[int, int]]:
     neighbors = []
     for dx, dy in DIRECTIONS:
         nxt = (col + dx, row + dy)
-        if 0 <= nxt[0] < GRID_COLS and 0 <= nxt[1] < GRID_ROWS and nxt not in BLOCKED_TILES:
+        wrapped = _wrap_horizontally(nxt)
+        if wrapped is not None:
+            nxt = wrapped
+        elif not (0 <= nxt[0] < GRID_COLS and 0 <= nxt[1] < GRID_ROWS):
+            continue
+        if nxt not in BLOCKED_TILES:
             neighbors.append(nxt)
     return neighbors
 
@@ -136,6 +165,7 @@ class CyberGridChompGame(BaseGame):
         self.rng = random.Random(LEVEL_SEED_BASE)
         self._player_dist: dict[tuple[int, int], int] = {}
         self._player_dist_tile: tuple[int, int] | None = None
+        self._maze_layer = self._build_maze_layer()
 
         self._setup_level()
 
@@ -235,6 +265,9 @@ class CyberGridChompGame(BaseGame):
             if (dx, dy) == (0.0, 0.0):
                 continue
             nxt = (col + int(dx), row + int(dy))
+            wrapped = _wrap_horizontally(nxt)
+            if wrapped is not None:
+                nxt = wrapped
             if nxt in _open_neighbors(self.ptile):
                 self.pdir_x, self.pdir_y = dx, dy
                 self.ptarget = nxt
@@ -249,6 +282,26 @@ class CyberGridChompGame(BaseGame):
         if self.pdir_x != 0 or self.pdir_y != 0:
             self.facing = math.atan2(self.pdir_y, self.pdir_x)
         tx, ty = _tile_center(self.ptarget)
+        grid_width = GRID_COLS * TILE_SIZE
+        if abs(tx - self.px) > grid_width / 2:
+            # Tunnel wrap target: keep moving off the near edge, teleport at
+            # the boundary, then land on the far-edge tile.
+            self.px += self.pdir_x * self.speed * dt
+            self.py += self.pdir_y * self.speed * dt
+            if self.px < ORIGIN_X:
+                self.px += grid_width
+            elif self.px > ORIGIN_X + grid_width:
+                self.px -= grid_width
+            self.chomp_timer += dt
+            passed = (self.pdir_x > 0 and self.px >= tx) or (
+                self.pdir_x < 0 and self.px <= tx
+            )
+            if passed:
+                self.px, self.py = tx, ty
+                self.ptile = self.ptarget
+                self.ptarget = None
+            return
+
         self.px, self.py, arrived = _step_towards(self.px, self.py, tx, ty, self.speed * dt)
         self.chomp_timer += dt
         if arrived:
@@ -305,9 +358,25 @@ class CyberGridChompGame(BaseGame):
                 return
             current = _tile_of(ph["x"], ph["y"])
             ph["dx"], ph["dy"] = target[0] - current[0], target[1] - current[1]
+            if abs(ph["dx"]) > 1:
+                # Wrapped tunnel target: the actual movement leaves the edge.
+                ph["dx"] = -1 if current[0] == 0 else 1
             ph["target"] = target
 
         tx, ty = _tile_center(ph["target"])
+        grid_width = GRID_COLS * TILE_SIZE
+        if abs(tx - ph["x"]) > grid_width / 2:
+            # Tunnel wrap target: move off the near edge, teleport, land far.
+            ph["x"] += ph["dx"] * step
+            if ph["x"] < ORIGIN_X:
+                ph["x"] += grid_width
+            elif ph["x"] > ORIGIN_X + grid_width:
+                ph["x"] -= grid_width
+            if (ph["dx"] > 0 and ph["x"] >= tx) or (ph["dx"] < 0 and ph["x"] <= tx):
+                ph["x"], ph["y"] = tx, ty
+                ph["target"] = None
+            return
+
         remaining = step
         for axis, goal in (("x", tx), ("y", ty)):
             diff = goal - ph[axis]
@@ -358,8 +427,7 @@ class CyberGridChompGame(BaseGame):
 
     def render(self, surface: pygame.Surface) -> None:
         surface.fill((8, 10, 22))
-        self._draw_grid(surface)
-        self._draw_walls(surface)
+        surface.blit(self._maze_layer, (0, 0))
 
         for b in self.bits:
             pygame.draw.circle(surface, (255, 215, 0), (int(b["x"]), int(b["y"])), 2)
@@ -385,6 +453,18 @@ class CyberGridChompGame(BaseGame):
             _GLOW_CACHE[key] = glow
         surface.blit(glow, (center[0] - radius, center[1] - radius))
 
+    def _build_maze_layer(self) -> pygame.Surface:
+        """
+        Pre-renders the static maze (grid lines and merged wall blocks) once so
+        ``render`` never draws walls per frame.
+
+        :return: The cached maze layer surface.
+        """
+        layer = pygame.Surface((320, 240))
+        self._draw_grid(layer)
+        self._draw_walls(layer)
+        return layer
+
     def _draw_grid(self, surface: pygame.Surface) -> None:
         grid_color = (14, 18, 36)
         left, top = ORIGIN_X, ORIGIN_Y
@@ -398,11 +478,47 @@ class CyberGridChompGame(BaseGame):
             pygame.draw.line(surface, grid_color, (left, y), (right, y))
 
     def _draw_walls(self, surface: pygame.Surface) -> None:
-        pulse = (math.sin(pygame.time.get_ticks() / 400.0) + 1.0) / 2.0
-        edge = (0, int(190 + 65 * pulse), 255)
-        for w in self.walls:
-            pygame.draw.rect(surface, (0, 90, 170), w, border_radius=3)
-            pygame.draw.rect(surface, edge, w, 1, border_radius=3)
+        """
+        Draws the maze walls as merged blocks with a neon outline only on the
+        edges facing open tiles, so walls read as solid Pac-Man blocks instead
+        of single tiles.
+        """
+        fill_color = (0, 90, 170)
+        edge_color = (0, 190, 255)
+        for row in range(GRID_ROWS):
+            col = 0
+            while col < GRID_COLS:
+                if (col, row) not in BLOCKED_TILES:
+                    col += 1
+                    continue
+                start = col
+                while col < GRID_COLS and (col, row) in BLOCKED_TILES:
+                    col += 1
+                pygame.draw.rect(
+                    surface,
+                    fill_color,
+                    pygame.Rect(
+                        ORIGIN_X + start * TILE_SIZE,
+                        ORIGIN_Y + row * TILE_SIZE,
+                        (col - start) * TILE_SIZE,
+                        TILE_SIZE,
+                    ),
+                    border_radius=4,
+                )
+        for row in range(GRID_ROWS):
+            for col in range(GRID_COLS):
+                if (col, row) not in BLOCKED_TILES:
+                    continue
+                x = ORIGIN_X + col * TILE_SIZE
+                y = ORIGIN_Y + row * TILE_SIZE
+                if (col, row - 1) not in BLOCKED_TILES:
+                    pygame.draw.line(surface, edge_color, (x, y), (x + TILE_SIZE, y))
+                if row + 1 >= GRID_ROWS or (col, row + 1) not in BLOCKED_TILES:
+                    pygame.draw.line(surface, edge_color, (x, y + TILE_SIZE), (x + TILE_SIZE, y + TILE_SIZE))
+                if (col - 1, row) not in BLOCKED_TILES:
+                    pygame.draw.line(surface, edge_color, (x, y), (x, y + TILE_SIZE))
+                if col + 1 >= GRID_COLS or (col + 1, row) not in BLOCKED_TILES:
+                    pygame.draw.line(surface, edge_color, (x + TILE_SIZE, y), (x + TILE_SIZE, y + TILE_SIZE))
 
     def _draw_power_pills(self, surface: pygame.Surface) -> None:
         pulse = (math.sin(pygame.time.get_ticks() / 150.0) + 1.0) / 2.0

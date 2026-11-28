@@ -1,6 +1,6 @@
 # Developer Documentation
 
-41 module(s) documented.
+40 module(s) documented.
 
 - [__init__.py](__init__.md)
 - [core/__init__.py](core.__init__.md)
@@ -22,7 +22,6 @@
 - [games/chrono_shift.py](games.chrono_shift.md)
 - [games/circuit_breaker.py](games.circuit_breaker.md)
 - [games/crypto_decrypt.py](games.crypto_decrypt.md)
-- [games/cyber_flipper.py](games.cyber_flipper.md)
 - [games/cyber_grid_chomp.py](games.cyber_grid_chomp.md)
 - [games/cyber_snake.py](games.cyber_snake.md)
 - [games/glitch_runner.py](games.glitch_runner.md)

@@ -14,11 +14,15 @@ from pocket_games.games.cyber_grid_chomp import (
     GRID_COLS,
     GRID_ROWS,
     MAX_LEVELS,
+    ORIGIN_X,
+    ORIGIN_Y,
     PHANTOM_COUNTS,
     PHANTOM_SPAWNS,
     PLAYER_SPAWN,
     POWER_PILL_TILES,
     SPAWN_INVULNERABILITY,
+    TILE_SIZE,
+    TUNNEL_ROW,
     WALL_RECTS,
     CyberGridChompGame,
     _distance_map,
@@ -113,18 +117,37 @@ class TestCyberGridChomp(unittest.TestCase):
         self.assertEqual((game.px, game.py), PLAYER_SPAWN)
         self.assertEqual(game.ptile, _tile_of(*PLAYER_SPAWN))
 
-    def test_bits_and_power_pills_are_centered_in_lanes(self) -> None:
+    def test_bits_and_power_pills_are_centered_in_tiles(self) -> None:
         game = self.make_game()
-
-        def blocked(x: float, y: float) -> bool:
-            rect = pygame.Rect(int(x - 6), int(y - 6), 12, 12)
-            return rect.collidelist(game.walls) != -1
 
         for item in game.bits + game.power_pills:
             x, y = item["x"], item["y"]
-            for offset in (3, 4):
-                self.assertEqual(blocked(x - offset, y), blocked(x + offset, y), (x, y))
-                self.assertEqual(blocked(x, y - offset), blocked(x, y + offset), (x, y))
+            tile = _tile_of(x, y)
+            self.assertNotIn(tile, BLOCKED_TILES, tile)
+            self.assertEqual((x, y), _tile_center(tile), tile)
+
+    def test_power_pills_are_in_corners(self) -> None:
+        quadrants = {
+            (0 if col < GRID_COLS // 2 else 1, 0 if row < GRID_ROWS // 2 else 1)
+            for col, row in POWER_PILL_TILES
+        }
+        self.assertEqual(quadrants, {(0, 0), (1, 0), (0, 1), (1, 1)})
+
+    def test_tunnel_row_wraps_horizontally(self) -> None:
+        game = self.make_game()
+        game.phantoms = []  # isolate the wrap mechanic
+        # Player: walk off the left tunnel exit, reappear on the right edge.
+        self.place_player_on_tile(game, (0, TUNNEL_ROW))
+        game.next_dir_x, game.next_dir_y = -1.0, 0.0
+        game.update(0.5)
+        self.assertEqual(game.ptile, (GRID_COLS - 1, TUNNEL_ROW))
+        self.assertGreaterEqual(game.px, ORIGIN_X)
+        # Phantom: same wrap on the tunnel row.
+        game.phantoms = [game._make_phantom(0)]
+        ph = self.place_phantom_on_tile(game, 0, (0, TUNNEL_ROW))
+        ph["dx"], ph["dy"] = -1, 0
+        game._move_phantom(ph, 40.0)
+        self.assertGreaterEqual(ph["x"], ORIGIN_X)
 
     def test_corridors_are_one_tile_wide(self) -> None:
         tiles = open_tiles()
@@ -217,7 +240,13 @@ class TestCyberGridChomp(unittest.TestCase):
     def test_tile_helpers_clamp_to_grid(self) -> None:
         self.assertEqual(_tile_of(-50.0, -50.0), (0, 0))
         self.assertEqual(_tile_of(9999.0, 9999.0), (GRID_COLS - 1, GRID_ROWS - 1))
-        self.assertEqual(_tile_center((2, 3)), (60.0, 80.0))
+        self.assertEqual(
+            _tile_center((2, 3)),
+            (
+                ORIGIN_X + 2 * TILE_SIZE + TILE_SIZE / 2,
+                ORIGIN_Y + 3 * TILE_SIZE + TILE_SIZE / 2,
+            ),
+        )
 
     def test_open_neighbors_skip_blocked_tiles(self) -> None:
         self.assertEqual(set(_open_neighbors((1, 1))), {(2, 1), (1, 2)})
@@ -244,9 +273,9 @@ class TestCyberGridChomp(unittest.TestCase):
         game = self.make_game()
         game.overclock_timer = 5.0
         self.place_player_on_tile(game, (7, 7))
-        ph = self.place_phantom_on_tile(game, 0, (11, 7))
+        ph = self.place_phantom_on_tile(game, 0, (9, 7))
         for _ in range(10):
-            self.assertIn(game._choose_next_tile(ph), {(11, 6), (12, 7)})
+            self.assertEqual(game._choose_next_tile(ph), (10, 7))
 
     def test_phantom_movement_stays_on_open_tiles(self) -> None:
         game = self.make_game()
@@ -260,14 +289,13 @@ class TestCyberGridChomp(unittest.TestCase):
     def test_higher_levels_chase_more_often_than_level_one(self) -> None:
         game = self.make_game()
         self.place_player_on_tile(game, (7, 7))
-        ph = self.place_phantom_on_tile(game, 0, (11, 7))
+        ph = self.place_phantom_on_tile(game, 0, (9, 7))
 
         def hunting_hits(chase: float) -> int:
             game.chase_chance = chase
-            random.seed(99)
             hits = 0
             for _ in range(200):
-                if game._choose_next_tile(ph) == (10, 7):
+                if game._choose_next_tile(ph) == (8, 7):
                     hits += 1
             return hits
 

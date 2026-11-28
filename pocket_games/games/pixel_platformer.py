@@ -889,7 +889,7 @@ class PixelPlatformerGame(BaseGame):
             self.play_sound("jump")
 
         if ((inp.is_key_just_pressed(pygame.K_z)
-            or inp.is_key_just_pressed(pygame.K_a)
+            or inp.is_key_just_pressed(pygame.K_a) # ToDO !!!
             or inp.is_key_just_pressed(pygame.KMOD_CTRL))
                 and self.has_gun):
             self.projectiles.append({"x": self.px + 8, "y": self.py + 8, "vx": 320.0 * self.facing})

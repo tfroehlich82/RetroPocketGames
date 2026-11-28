@@ -7,6 +7,8 @@
 # ==========================================
 from __future__ import annotations
 
+import random
+
 import pygame
 
 from pocket_games.core.physics import clamp, handle_paddle_collision
@@ -42,8 +44,12 @@ class BitBlasterGame(BaseGame):
         self._paddle_cfg = get_section(self.tuning, "paddle")
         self._ball_cfg = get_section(self.tuning, "ball")
         self._brick_cfg = get_section(self.tuning, "bricks")
+        self._powerup_cfg = get_section(self.tuning, "powerups")
         self.px = 160.0
         self.lives = int(get_number(self._game, "lives", 3))
+        self.powerup_per_level = int(get_number(self._powerup_cfg, "per_level", 1))
+        self.powerup_fall_speed = get_number(self._powerup_cfg, "fall_speed", 60.0)
+        self.capsules: list[dict] = []
         self.level = 1
         self.max_levels = int(get_number(self._game, "max_levels", 20))
 
@@ -109,6 +115,23 @@ class BitBlasterGame(BaseGame):
                         "alive": True,
                     }
                 )
+        self._mark_powerup_bricks()
+        self.capsules = []
+
+    def _mark_powerup_bricks(self) -> None:
+        """
+        Marks the bricks that carry this level's extra-life capsule. Exactly
+        ``powerup_per_level`` bricks are chosen deterministically per level,
+        preferring single-hit bricks so the capsule drops on one hit.
+
+        :return: None.
+        """
+        candidates = [blk for blk in self.blocks if blk["hp"] == 1]
+        marker_rng = random.Random(self.level)
+        for _ in range(min(self.powerup_per_level, len(candidates))):
+            marked = marker_rng.choice(candidates)
+            marked["powerup"] = True
+            candidates.remove(marked)
 
     def _reset_ball_position(self) -> None:
         speed = self._ball_speed()
@@ -183,10 +206,21 @@ class BitBlasterGame(BaseGame):
                         blk["alive"] = False
                         self.add_score(int(get_number(self._brick_cfg, "score_per_level", 25)) * self.level)
                         self.play_sound("score")
+                        if blk.get("powerup"):
+                            self.capsules.append(
+                                {
+                                    "x": float(blk["rect"].centerx),
+                                    "y": float(blk["rect"].centery),
+                                    "type": "life",
+                                    "vy": self.powerup_fall_speed,
+                                }
+                            )
                     else:
                         self.play_sound("hit")
                     self.ball.vy *= -1
                     break
+
+        self._update_capsules(dt)
 
         if all_cleared:
             if self.level < self.max_levels:
@@ -208,10 +242,31 @@ class BitBlasterGame(BaseGame):
             else:
                 self._reset_ball_position()
 
+    def _update_capsules(self, dt: float) -> None:
+        """
+        Lets fallen power-up capsules drop, grants a life when the paddle
+        catches one, and drops them off screen at the bottom.
+
+        :param dt: Time step in seconds.
+        """
+        for cap in self.capsules[:]:
+            cap["y"] += cap["vy"] * dt
+            if self.paddle.rect.collidepoint(int(cap["x"]), int(cap["y"])):
+                self.capsules.remove(cap)
+                self.lives += 1
+                self.play_sound("confirm")
+            elif cap["y"] > 240:
+                self.capsules.remove(cap)
+
     def render(self, surface: pygame.Surface) -> None:
         surface.fill((15, 10, 25))
         pygame.draw.rect(surface, (0, 200, 255), self.paddle.rect, border_radius=3)
         pygame.draw.circle(surface, (255, 255, 0), self.ball.rect.center, 5)
+
+        pulse = 1 + (pygame.time.get_ticks() // 150) % 3
+        for cap in self.capsules:
+            pygame.draw.circle(surface, (255, 90, 130), (int(cap["x"]), int(cap["y"])), 5 + pulse)
+            pygame.draw.circle(surface, (255, 220, 230), (int(cap["x"]), int(cap["y"])), 3)
 
         for blk in self.blocks:
             if blk["alive"]:

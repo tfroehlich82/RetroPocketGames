@@ -85,6 +85,71 @@ class TestBitBlasterGame(unittest.TestCase):
         self.assertEqual(game.blocks[0]["max_hp"], 2)
         self.assertEqual(game.blocks[1]["max_hp"], 1)
 
+    def test_exactly_one_powerup_brick_per_level(self) -> None:
+        for level in (1, 7, 15):
+            game = BitBlasterGame(MockEngine())
+            game.level = level
+            game._init_blocks()
+            self.assertEqual(
+                sum(1 for blk in game.blocks if blk.get("powerup")), 1, level
+            )
+
+    def test_powerup_brick_is_single_hit(self) -> None:
+        game = BitBlasterGame(MockEngine())
+        game.level = 15
+        game._init_blocks()
+        marked = [blk for blk in game.blocks if blk.get("powerup")]
+        self.assertEqual(len(marked), 1)
+        self.assertEqual(marked[0]["max_hp"], 1)
+
+    def test_destroying_powerup_brick_spawns_one_capsule(self) -> None:
+        game = BitBlasterGame(MockEngine())
+        game.showing_intro = False
+        marked = next(blk for blk in game.blocks if blk.get("powerup"))
+        game.ball.x, game.ball.y = float(marked["rect"].centerx), float(marked["rect"].centery)
+        game.ball.update_rect()
+        game.update(0.016)
+        self.assertFalse(marked["alive"])
+        self.assertEqual(len(game.capsules), 1)
+
+    def test_catching_capsule_adds_a_life(self) -> None:
+        game = BitBlasterGame(MockEngine())
+        game.showing_intro = False
+        lives_before = game.lives
+        game.capsules.append(
+            {"x": float(game.px), "y": 218.0, "type": "life", "vy": 60.0}
+        )
+        game.update(0.016)
+        self.assertEqual(game.lives, lives_before + 1)
+        self.assertEqual(len(game.capsules), 0)
+
+    def test_missing_capsule_is_lost_without_life_change(self) -> None:
+        game = BitBlasterGame(MockEngine())
+        game.showing_intro = False
+        lives_before = game.lives
+        game.capsules.append(
+            {"x": 40.0, "y": 239.5, "type": "life", "vy": 60.0}
+        )
+        game.update(0.016)
+        self.assertEqual(len(game.capsules), 0)
+        self.assertEqual(game.lives, lives_before)
+
+    def test_next_level_rearms_the_powerup(self) -> None:
+        game = BitBlasterGame(MockEngine())
+        game.showing_intro = False
+        marked = next(blk for blk in game.blocks if blk.get("powerup"))
+        game.ball.x, game.ball.y = float(marked["rect"].centerx), float(marked["rect"].centery)
+        game.ball.update_rect()
+        game.update(0.016)
+        game.capsules.clear()
+        for blk in game.blocks:
+            blk["alive"] = False
+        game.update(0.016)
+        self.assertEqual(game.level, 2)
+        self.assertEqual(
+            sum(1 for blk in game.blocks if blk.get("powerup")), 1
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

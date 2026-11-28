@@ -29,7 +29,7 @@ class TestMatrixInvadersGame(unittest.TestCase):
         engine = MockEngine()
         game = MatrixInvadersGame(engine)
         self.assertEqual(game.wave, 1)
-        self.assertEqual(game.weapon_level, 1)
+        self.assertEqual(game.lives, 3)
         self.assertTrue(len(game.bugs) > 0)
 
     def test_matrix_invaders_grid_spawn(self) -> None:

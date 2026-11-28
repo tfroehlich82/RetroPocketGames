@@ -242,15 +242,17 @@ The handheld features a unified dual-input scheme:
 
 ### 10. Matrix Invaders
 
-* **Goal:** Defend against marching rows of cyber invaders in a classic Space Invaders grid formation with 5 player HP and protective bunkers.
+* **Goal:** Defend against marching rows of cyber invaders in a classic Space Invaders grid formation over three lives, protected by destructible bunkers.
 
 * **Entities:**
 
-  * **Invader Types:** Drones (Standard), Speeders (Fast & erratic wobble), Tanks (Armored, require multiple hits).
+  * **Invader Types:** Drones (Standard), Speeders (Fast & erratic wobble), Tanks (Armored, require multiple hits), Elites and Cyber Lords in higher waves.
 
   * **Bunkers:** Destructible cover structures available from wave 2 onwards.
 
-  * **Power-Ups:** Weapon upgrades (Dual/Triple lasers and energy beams) and temporary Energy Shields.
+  * **Mystery UFO:** Crosses the top every 15 seconds for bonus points.
+
+* **Gameplay:** Classic rules: one hit costs a life, the formation accelerates as it thins out, and only the lowest invader of each column returns fire. Max two shots on screen at a time.
 
 * **Controls:**
 
@@ -264,7 +266,7 @@ The handheld features a unified dual-input scheme:
 
 * **Goal:** Clear all brick patterns by bouncing an energy ball with your paddle.
 
-* **Gameplay:** Breakout-style brick breaker. Bounce the ball into row structures to destroy data bricks.
+* **Gameplay:** Breakout-style brick breaker. Bounce the ball into row structures to destroy data bricks. One brick per level hides an extra-life capsule: catch it with the paddle for +1 life — miss it and it is gone until the next level.
 
 * **Controls:**
 
@@ -312,7 +314,7 @@ The handheld features a unified dual-input scheme:
 
 * **Goal:** Rotate a planetary shield to protect your core against meteor showers.
 
-* **Gameplay:** Fast-paced defense arcade game where meteors rain down from all directions. Rotate your protective shield dynamically to intercept incoming space debris and safeguard the central core.
+* **Gameplay:** Fast-paced defense arcade game where meteors rain down from all directions. Rotate your protective shield dynamically to intercept incoming space debris and safeguard the central core. Presented with a deep-space nebula backdrop, a multi-layer plasma reactor that cracks under fire, rotating cratered meteors with trails, and screen shake on reactor damage.
 
 * **Controls:**
 
@@ -324,7 +326,7 @@ The handheld features a unified dual-input scheme:
 
 * **Goal:** Collect temporal fragments while evading your own time-rewinding echo trail and moving glitch anomalies.
 
-* **Gameplay:** Ghost-trail reproducing your exact past movements; collision results in a paradox game over.
+* **Gameplay:** Ghost-trail reproducing your exact past movements; collision results in a paradox game over. Presented across three staged zones with layered backdrops, vortex anomalies, spinning crystal fragments and edge warning glows.
 
 * **Controls:**
 
@@ -368,7 +370,7 @@ The handheld features a unified dual-input scheme:
 
 * **Goal:** Dual-colored space shooter where matching shield polarity absorbs enemy lasers.
 
-* **Gameplay:** Tactical shoot 'em up with real-time polarity switching.
+* **Gameplay:** Tactical shoot 'em up with real-time polarity switching, staged on a cyber-core backdrop whose ambient tint follows your active color. Color switches fire a shockwave ring; kills burst into shards.
 
 * **Controls:**
 
@@ -382,7 +384,7 @@ The handheld features a unified dual-input scheme:
 
 * **Goal:** Clear every data bit across five escalating neon sectors without being caught by the hunting phantoms.
 
-* **Gameplay:** Pac-Man style maze chase. Each sector adds more phantoms, faster movement, and smarter pathfinding. Overclock pills temporarily turn the phantoms into prey, and every sector adds a fresh challenge.
+* **Gameplay:** Pac-Man style maze chase on a hand-designed 18×12 neon maze with one-tile-wide corridors and wrap-around side tunnels. Each sector adds more phantoms, faster movement, and smarter pathfinding. Overclock pills temporarily turn the phantoms into prey, and every sector adds a fresh challenge.
 
 * **Controls:**
 

@@ -16,10 +16,16 @@
 
 `def update(self, dt: float) -> None`
 
-### render_ui
-
-`def render_ui(self, surface: pygame.Surface) -> None`
-
 ### render
 
 `def render(self, surface: pygame.Surface) -> None`
+
+## shade_color
+
+`def shade_color(color: tuple[int, int, int], factor: float) -> tuple[int, int, int]`
+
+Returns a darkened copy of a color, clamped to valid channels.
+
+:param color: The RGB color to darken.
+:param factor: Multiplier applied to every channel.
+:return: The darkened RGB color.

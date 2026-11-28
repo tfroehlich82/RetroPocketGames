@@ -25,5 +25,9 @@
     "cols": 7,
     "tough_from_level": 10,
     "score_per_level": 25
+  },
+  "powerups": {
+    "per_level": 1,
+    "fall_speed": 60.0
   }
 }
